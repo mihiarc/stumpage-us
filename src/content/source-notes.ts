@@ -33,4 +33,18 @@ export const SOURCE_NOTES: Record<string, string[]> = {
     "Ponderosa pine is kept as its own species: it is routinely bid at a nominal ~$2/ton floor and would bias the combined softwood price down if folded in.",
     "Non-sawtimber columns (firewood, biomass, pulp) are excluded. History before FY2023 is available from DNRC only by request.",
   ],
+  ga_dor: [
+    "Annual weighted-average prices paid for standing timber, in $/ton, which the Georgia Department of Revenue computes from the sale and harvest reports (form PT-283T) that every private timber sale in the state must file.",
+    "The county grain is nominal: the Department gives one set of prices to a whole group of counties, so the 159 county rows held 49 distinct sets in 2020, 18 in 2023–2025, and 2 in 2026. Counties that share a set are not independent observations.",
+    "The statewide figure is a simple mean across counties (not volume-weighted), because the Department publishes no harvest volumes with the prices.",
+    "2022 is missing: the Department keeps only the current and prior year online, and no archived copy of that edition has been found. Leave the gap open rather than interpolating across it.",
+    "The Department publishes these values for property tax on harvested timber. Use them for trends and regional comparison, not to value a specific tract.",
+  ],
+  tx_tfs: [
+    "Annual volume-weighted average stumpage in $/ton, from the Texas A&M Forest Service's voluntary survey of East Texas cooperators. U.S. Forest Service sales are excluded, so these are private and other non-federal prices.",
+    "Prices cover East Texas only. The “statewide” figure is the survey's total for Northeast and Southeast Texas; it overlaps those two regions, so filter to one level before aggregating.",
+    "Only the report's $/ton prices are carried. Its $/MBF (Doyle) and $/cord columns are conversions of the same prices, not separate measurements.",
+    "The survey withholds a price when fewer than three sales are reported, as for Southeast Texas hardwood in 2023. Read that kind of gap as too few sales, not as a zero price.",
+    "The series starts in 2005, because the 1999–2004 summaries exist only as scanned images. Hardwood sawtimber starts in 2006: the 2005 edition reported it combined with veneer logs.",
+  ],
 };

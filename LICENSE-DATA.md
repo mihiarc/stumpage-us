@@ -4,8 +4,8 @@ Two generated datasets are published here, both licensed under the
 [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/):
 
 - **`public/data/`** — the harmonized price records, series index, aggregates,
-  dimension metadata, and candor blocks. Generated upstream by
-  `scripts/export_public.py` in the private `mihiarc/timber-prices` repo.
+  and dimension metadata. Generated upstream by `scripts/export_public.py` in
+  the private `mihiarc/timber-prices` repo.
 - **`public/coverage/`** — the coverage record: which organizations publish US
   timber prices, how current each report is, whose data it is, and which states
   were searched with no source found, joined against the price series actually

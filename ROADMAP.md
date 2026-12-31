@@ -173,7 +173,7 @@ The phase most likely to overrun, which is why it sits third.
 - [ ] Citation block and permalink on every rung and every chart
 - [ ] Per-view CSV export
 - [ ] Stable URLs for embeddable charts with provenance captions
-- [ ] Caveat pass across all sources against the candor blocks
+- [ ] Caveat pass across the method notes for all sources
 - [ ] Contribution form that reaches the maintainer — no accounts, no moderation
       queue, no infrastructure
 - [x] Automated link-rot check for directory liveness (not a quarterly promise to
@@ -268,7 +268,7 @@ Designed in v1.0, inert until the export carries what they need.
   should stay thin and defer depth to the region pages rather than repeat them.
 
 - **Maintenance arithmetic.** Unfunded, one maintainer, already carrying a
-  quarterly refresh, directory re-verification, per-source candor notes and now an
+  quarterly refresh, directory re-verification, per-source method notes and now an
   inbound form.
 - **Hero speaks to the analyst.** Leading with the record is a deliberate trade —
   credibility is the scarce resource — but the first screen addresses the analyst

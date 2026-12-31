@@ -18,8 +18,8 @@ abstract: >-
   DNR state-forest sales, Oregon ODF state-forest auctions, Montana DNRC
   trust-land sales, and the University of Montana BBER delivered-price
   survey — 1959–present, carried losslessly in published units with cited,
-  scale-explicit conversions to dollars per green ton, and machine-readable
-  expert caveats (candor blocks) per source.
+  scale-explicit conversions to dollars per green ton, and with method notes
+  for each source.
 keywords:
   - timber prices
   - stumpage

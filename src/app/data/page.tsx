@@ -90,13 +90,6 @@ export default function DataPage() {
         >
           <FileText className="size-4" /> Build manifest (JSON)
         </a>
-        <a
-          href={asset("/data/candor.json")}
-          className="inline-flex items-center gap-1 underline underline-offset-2"
-        >
-          <FileText className="size-4" /> Candor blocks — machine-readable
-          caveats (JSON)
-        </a>
       </div>
 
       <section className="mt-10">
