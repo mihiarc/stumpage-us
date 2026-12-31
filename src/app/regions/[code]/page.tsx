@@ -28,7 +28,6 @@ import { notFound } from "next/navigation";
 import { RecordChart } from "@/components/record-chart";
 import { SOURCE_NOTES } from "@/content/source-notes";
 import {
-  getCandor,
   getDims,
   getRegionCodes,
   getSeriesByRegion,
@@ -280,7 +279,6 @@ export default async function RegionPage({
   const s0 = series[0];
   const source = getDims().sources.find((d) => d.source_code === s0.source);
   const sourceName = source?.source_name ?? s0.source;
-  const candor = getCandor().blocks[s0.source];
   const states = seriesStates(s0);
 
   const ordered = [...series].sort(
@@ -400,45 +398,6 @@ export default async function RegionPage({
                 <li key={n}>{n}</li>
               ))}
             </ul>
-          </div>
-        )}
-
-        {candor && (
-          <div className="mt-4">
-            <h3 className="mb-1 text-sm font-semibold">
-              What this source can and cannot answer
-            </h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {candor.suitability_and_limitations?.suitability_summary}
-            </p>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              {(candor.suitability_and_limitations?.application_limitations ?? []).map(
-                (lim) => (
-                  <li key={lim.id} className="rounded-lg border p-3">
-                    <p>{lim.statement}</p>
-                    {lim.enforcement && (
-                      <p className="mt-1 text-xs">Enforcement: {lim.enforcement}</p>
-                    )}
-                    {lim.guard && (
-                      <p className="mt-1">
-                        <span className="font-semibold text-foreground">Guard:</span>{" "}
-                        {lim.guard}
-                      </p>
-                    )}
-                  </li>
-                ),
-              )}
-            </ul>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Known gaps and key terms on the{" "}
-              <Link
-                href={`/sources/${s0.source}`}
-                className="underline underline-offset-2"
-              >
-                {sourceName}
-              </Link>{" "}
-              page.
-            </p>
           </div>
         )}
       </section>

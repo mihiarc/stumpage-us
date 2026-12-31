@@ -11,8 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getCandor, getDims, getManifest, getSeriesIndex } from "@/lib/data";
-import { asset } from "@/lib/asset";
+import { getDims, getManifest, getSeriesIndex } from "@/lib/data";
 import {
   fmtPeriod,
   fmtUsd,
@@ -63,11 +62,6 @@ export default async function SourcePage({
   if (!src) notFound();
   const m = getManifest().sources.find((s) => s.source_code === code);
   const series = getSeriesIndex().series.filter((s) => s.source === code);
-  const candor = getCandor().blocks[code];
-  const limits = candor?.suitability_and_limitations;
-  const terms = Object.entries(
-    candor?.context_and_definitions?.key_term_definitions ?? {},
-  );
   const regionTypes = [...new Set(series.map((s) => s.region_type))];
   const speciesCount = new Set(series.map((s) => s.species)).size;
 
@@ -199,84 +193,6 @@ export default async function SourcePage({
               <li key={n}>{n}</li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {candor && (
-        <section className="mt-8">
-          <h2 className="mb-1 text-lg font-semibold">Candor block</h2>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Expert caveats in the five{" "}
-            <a
-              href="https://github.com/edtrochim/candid_core"
-              className="underline underline-offset-2"
-            >
-              CANDID-core
-            </a>{" "}
-            categories, carried machine-readable in{" "}
-            <a
-              href={asset("/data/candor.json")}
-              className="underline underline-offset-2"
-            >
-              candor.json
-            </a>
-            . Each limitation names a guard — the filter or handling that keeps
-            the caveat from becoming an error.
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {limits?.suitability_summary}
-          </p>
-          <div className="mt-3 space-y-3">
-            {(limits?.application_limitations ?? []).map(
-              (lim) => (
-                <div key={lim.id} className="rounded-lg border p-3 text-sm">
-                  <div className="mb-1 font-mono text-xs text-muted-foreground">
-                    {lim.id}
-                    {lim.enforcement && (
-                      <span className="ml-2 rounded border px-1.5 py-0.5 font-sans">
-                        {lim.enforcement}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-muted-foreground">{lim.statement}</p>
-                  {lim.guard && (
-                    <p className="mt-1">
-                      <span className="font-semibold">Guard:</span>{" "}
-                      <span className="text-muted-foreground">{lim.guard}</span>
-                    </p>
-                  )}
-                </div>
-              ),
-            )}
-          </div>
-          {!!limits?.known_gaps?.length && (
-            <div className="mt-4 text-sm">
-              <h3 className="mb-1 font-semibold">Known gaps</h3>
-              <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-                {limits.known_gaps.map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {terms.length > 0 && (
-            <div className="mt-4 text-sm">
-              <h3 className="mb-1 font-semibold">Key terms</h3>
-              <dl className="space-y-2 text-muted-foreground">
-                {terms.map(([term, t]) => (
-                  <div key={term}>
-                    <dt className="font-medium text-foreground">{term}</dt>
-                    <dd>
-                      {t.definition}
-                      {t.defined_by && (
-                        <span className="text-xs"> (defined by {t.defined_by})</span>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
         </section>
       )}
 
